@@ -28,6 +28,10 @@ const Login = () => {
     reValidateMode: "onChange",
   });
 
+  const onClickEntrar = () => {
+    console.log("Clicou", isValid)
+  }
+
   return (
     <Container>
       <LoginContainer>
@@ -49,7 +53,7 @@ const Login = () => {
             errorMessage={errors?.password?.message}
           />
           <Spacing />
-          <Button title="Entrar" />
+          <Button title="Entrar" onClick={onClickEntrar} disabled={!isValid} />
         </Column>
       </LoginContainer>
     </Container>
